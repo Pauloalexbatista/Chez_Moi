@@ -1,0 +1,29 @@
+- [ ] Phase 1: Foundation & Auth <!-- id: 0 -->
+    - [x] Project Setup <!-- id: 1 -->
+        - [x] Initialize Vite + React + TypeScript PWA <!-- id: 2 -->
+        - [x] Configure TailwindCSS (Premium/Elegant Palette) <!-- id: 3 -->
+        - [x] Setup Firebase (Auth + Firestore) <!-- id: 4 -->
+        - [x] Configure PWA Manifest & Service Worker <!-- id: 5 -->
+    - [/] Authentication & Family <!-- id: 6 -->
+        - [x] Login/Register UI <!-- id: 7 -->
+        - [x] Create/Join Family (Link User to Family) <!-- id: 8 -->
+        - [x] Designate Chef: `currentChefId` in Family document <!-- id: 9 -->
+        - [x] Onboarding: Define Restrictions (Tags) <!-- id: 10 -->
+- [ ] Phase 2: Data & Tags <!-- id: 11 -->
+    - [ ] Dish Management <!-- id: 12 -->
+        - [ ] Implement Tag System (Base, Side, Logistics, Restrictions, Style) <!-- id: 13 -->
+        - [ ] Seed Dish Database (50+ Portuguese dishes) <!-- id: 14 -->
+    - [ ] Chef Dashboard Logic <!-- id: 15 -->
+        - [ ] "Suggestion Deck": Smart Suggestion Algorithm <!-- id: 16 -->
+        - [ ] Session Management: Start/End Sessions <!-- id: 17 -->
+- [ ] Phase 3: Voting & Decision <!-- id: 18 -->
+    - [ ] Voting Mechanics <!-- id: 19 -->
+        - [ ] Member Dashboard: Idle vs Voting State <!-- id: 20 -->
+        - [ ] Real-time Vote Sync (Firestore `sessions`) <!-- id: 21 -->
+    - [ ] Decision Flow <!-- id: 22 -->
+        - [ ] Chef's Final Decision View <!-- id: 23 -->
+        - [ ] History & Cooldown Logic <!-- id: 24 -->
+- [ ] Phase 4: Polish & Deploy <!-- id: 25 -->
+    - [ ] Refinements <!-- id: 26 -->
+        - [ ] Meal History View <!-- id: 27 -->
+        - [ ] Deployment & Security Rules <!-- id: 28 -->

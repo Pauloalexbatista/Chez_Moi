@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user belongs to the family
+    function isFamilyMember(familyId) {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.familyId == familyId;
+    }
+
+    // Users: Users can read/write their own profile
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Families: Members can read/write their family doc
+    match /families/{familyId} {
+      allow read: if isFamilyMember(familyId);
+      allow write: if isFamilyMember(familyId); // In real app, maybe only Chef can update restrictions?
+      allow create: if isAuthenticated(); // Allow creating new families
+    }
+
+    // Dishes: Readable by all authenticated users (shared database)
+    match /dishes/{dishId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated(); // For seeding. In prod, maybe restrict to admins.
+    }
+
+    // Sessions: Members can read/write sessions for their family
+    match /sessions/{sessionId} {
+      allow read, write: if isFamilyMember(resource.data.familyId);
+      allow create: if isFamilyMember(request.resource.data.familyId);
+    }
+  }
+}
